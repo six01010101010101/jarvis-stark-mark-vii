@@ -51,7 +51,12 @@ chave anon) só escreve o que precisa e lê config/comandos.
 2. Abra **Email** e deixe **habilitado**. Salve.
 3. (Recomendado) Em **Authentication** → **Settings** (ou na própria tela do
    provedor), **desative** “Allow new users to sign up” / cadastro público,
-   para só você ter conta. O painel não tem tela de cadastro de propósito.
+   para só você ter conta. O painel tem o botão “Criar minha conta”, mas com
+   o cadastro público fechado ele só funciona para quem já foi criado por
+   você em 1.4 (ou para o seu e-mail, via convite). Se quiser deixar o
+   cadastro aberto para você mesmo criar a conta pelo painel, deixe
+   habilitado — mas saiba que qualquer pessoa com o link poderia tentar
+   criar conta.
 
 ### 1.4 Criar o seu usuário administrador
 
@@ -63,7 +68,9 @@ chave anon) só escreve o que precisa e lê config/comandos.
 ### 1.5 (Opcional) Login com Google
 
 O botão “Entrar com Google” só funciona depois deste passo. Se não quiser,
-pule — e-mail/senha já resolve.
+pule — e-mail/senha já resolve. Se o provedor ainda não estiver ativado,
+o painel avisa (“Login com Google ainda não está ativado no Supabase”) e
+deixa o botão cinza, sem travar nada.
 
 1. No Supabase: **Authentication** → **Providers** → **Google**. Anote a
    **Callback URL** mostrada ali; ela tem o formato:
@@ -85,6 +92,37 @@ pule — e-mail/senha já resolve.
    - Como o cadastro público está fechado (1.3), entrar com um Google
      diferente do seu usuário pode ser recusado; use o mesmo e-mail do
      usuário criado em 1.4 ou crie o usuário correspondente.
+
+### 1.5b (Opcional) Login com GitHub
+
+Igual ao Google, mas mais simples (sem Google Cloud):
+
+1. No Supabase: **Authentication** → **Providers** → **GitHub**. Anote a
+   **Callback URL** mostrada ali
+   (`https://SEU-PROJETO.supabase.co/auth/v1/callback`).
+2. Em outra aba, abra **github.com → Settings → Developer settings →
+   OAuth Apps → New OAuth App**.
+   - **Application name:** Jarvis Painel
+   - **Homepage URL:** a URL do painel (ex.:
+     `https://jarvis-painel-admin.onrender.com`)
+   - **Authorization callback URL:** cole a Callback URL do passo 1.
+3. Crie o app e copie o **Client ID**; clique em **Generate a new client
+   secret** e copie o **Client Secret**.
+4. De volta ao Supabase (Providers → GitHub), cole Client ID e Secret,
+   **habilite** o provedor e salve.
+5. Em **Authentication** → **URL Configuration**, confirme que a URL do
+   painel está em **Site URL** e em **Redirect URLs**.
+
+Se o provedor ainda não estiver ativado, o painel avisa e deixa o botão
+“Entrar com GitHub” cinza — e-mail e Google continuam funcionando.
+
+### 1.5c Login por telefone (não disponível de graça)
+
+O painel mostra a nota “Login por telefone em breve — exige provedor de
+SMS pago”. O Supabase só envia SMS com um provedor pago (Twilio, MessageBird
+etc.); não existe SMS grátis. Por isso não há botão de login por telefone
+— seria falso. Se um dia você contratar um provedor de SMS, ative **Phone**
+em Authentication → Providers e avise o Dog para ligar o botão.
 
 ### 1.6 Copiar a URL e a chave anon
 

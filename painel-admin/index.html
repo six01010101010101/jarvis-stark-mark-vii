@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -19,6 +19,8 @@
     </div>
     <div class="topo-acoes">
       <span id="usuario-email" class="usuario-email" hidden></span>
+      <button id="btn-tema" class="btn btn-fantasma" type="button" title="Alternar entre tema escuro e claro">☀️ Tema claro</button>
+      <button id="btn-atualizar" class="btn btn-fantasma" type="button" hidden title="Atualizar dados agora">↻ Atualizar</button>
       <button id="btn-sair" class="btn btn-fantasma" hidden>Sair</button>
     </div>
   </header>
@@ -49,6 +51,9 @@
       </form>
       <div class="divisor"><span>ou</span></div>
       <button id="btn-google" class="btn btn-google btn-bloco" type="button">Entrar com Google</button>
+      <button id="btn-github" class="btn btn-github btn-bloco" type="button">Entrar com GitHub</button>
+      <p class="nota nota-telefone">Login por telefone em breve — exige provedor de SMS pago.</p>
+      <p class="nota">Os botões Google e GitHub só funcionam depois de ativar cada provedor em Supabase → Authentication → Providers. Se um deles ainda não estiver ativado, o botão avisa e fica desativado — use e-mail ou o outro provedor.</p>
       <button id="btn-cadastrar" class="btn btn-fantasma btn-bloco" type="button">Primeira vez? Criar minha conta de administrador</button>
       <p id="login-erro" class="erro" role="alert" hidden></p>
     </section>
@@ -77,25 +82,19 @@
       </section>
 
       <div class="colunas">
-        <section class="cartao" aria-labelledby="titulo-config">
-          <h2 id="titulo-config">Configurações remotas</h2>
-          <p class="nota">O Jarvis lê estes ajustes a cada ciclo (cerca de 15 segundos) e aplica sem precisar reiniciar.</p>
-          <form id="form-config">
-            <label for="cfg-sensibilidade">
-              Sensibilidade do microfone: <strong id="cfg-sensibilidade-valor">3.0</strong>
-            </label>
-            <input id="cfg-sensibilidade" type="range" min="1" max="6" step="0.1" value="3" />
-            <label for="cfg-microfone">Microfone preferido (nome)</label>
-            <input id="cfg-microfone" type="text" maxlength="120" placeholder="Ex.: DGM (deixe vazio para o padrão do Windows)" />
-            <label class="interruptor">
-              <input id="cfg-modo-amigo" type="checkbox" checked />
-              <span>Modo amigo (conversa natural, conselhos e piadas)</span>
-            </label>
-            <label for="cfg-palavra">Palavra de ativação</label>
-            <input id="cfg-palavra" type="text" maxlength="20" pattern="[A-Za-z0-9]{2,20}" placeholder="jarvis" />
-            <button type="submit" class="btn btn-primario btn-bloco">Salvar configurações</button>
-            <p id="config-feedback" class="feedback" role="status" hidden></p>
-          </form>
+        <section class="cartao" aria-labelledby="titulo-mic-teste">
+          <h2 id="titulo-mic-teste">Testar meu microfone (neste navegador)</h2>
+          <p class="nota">Testa o microfone deste aparelho, direto no navegador — não é o microfone do PC do Jarvis. Fale e veja a barrinha subir.</p>
+          <div class="mic-teste">
+            <div class="mic-barra-externa" aria-hidden="true"><div id="mic-barra" class="mic-barra"></div></div>
+            <p class="mic-leitura"><strong>Pico: <span id="mic-pico">0%</span></strong> · <span id="mic-veredito">Microfone parado.</span></p>
+            <div class="botoes-comando">
+              <button id="btn-mic-iniciar" class="btn btn-primario" type="button">🎙️ Iniciar teste do microfone</button>
+              <button id="btn-mic-parar" class="btn" type="button" hidden>Parar teste</button>
+            </div>
+            <p id="mic-erro" class="erro" role="alert" hidden></p>
+          </div>
+          <p class="nota">Para testar o microfone do PC do Jarvis, use o botão “Testar microfone” em Comandos.</p>
         </section>
 
         <section class="cartao" aria-labelledby="titulo-comandos">
@@ -104,6 +103,7 @@
             <button class="btn" type="button" data-comando="verificar_atualizacao">Verificar atualização</button>
             <button class="btn" type="button" data-comando="testar_microfone">Testar microfone</button>
             <button class="btn" type="button" data-comando="detectar_microfone">Detectar microfone</button>
+            <button id="btn-frase-teste" class="btn" type="button">💬 Falar frase de teste</button>
           </div>
           <form id="form-comando" class="form-comando">
             <input id="comando-texto" type="text" maxlength="500" placeholder="Comando livre (ex.: que horas são)" />
@@ -114,6 +114,170 @@
           <ul id="lista-comandos" class="lista"></ul>
         </section>
       </div>
+
+      <section class="cartao" aria-labelledby="titulo-config">
+        <div class="cartao-cabecalho">
+          <h2 id="titulo-config">Configurações remotas</h2>
+          <span class="nota">Salvo no Supabase · o Jarvis lê a cada ~15 s</span>
+        </div>
+        <p class="nota">Legenda: <strong class="agora">aplica na hora</strong> muda o Jarvis sem reiniciar · <strong class="reinicio">aplica no próximo reinício</strong> fica guardado e vale quando o Jarvis reabrir.</p>
+        <div class="abas abas-config" role="tablist" aria-label="Seções de configurações">
+          <button class="aba aba-config ativa" type="button" role="tab" data-secao-config="geral">Geral</button>
+          <button class="aba aba-config" type="button" role="tab" data-secao-config="audio">Áudio e microfone</button>
+          <button class="aba aba-config" type="button" role="tab" data-secao-config="voz">Voz</button>
+          <button class="aba aba-config" type="button" role="tab" data-secao-config="ia">IA</button>
+          <button class="aba aba-config" type="button" role="tab" data-secao-config="atualizacoes">Atualizações</button>
+          <button class="aba aba-config" type="button" role="tab" data-secao-config="interface">Interface</button>
+          <button class="aba aba-config" type="button" role="tab" data-secao-config="privacidade">Privacidade</button>
+          <button class="aba aba-config" type="button" role="tab" data-secao-config="desenvolvedor">Desenvolvedor</button>
+        </div>
+        <form id="form-config">
+          <!-- Geral -->
+          <div class="secao-config" id="secao-config-geral">
+            <label for="cfg-nome-usuario">Seu nome (como o Jarvis te chama)</label>
+            <input id="cfg-nome-usuario" data-cfg="nome_usuario" type="text" maxlength="80" placeholder="Ex.: Ken" />
+            <p class="aplica reinicio">Aplica no próximo reinício.</p>
+            <label for="cfg-idioma">Idioma</label>
+            <select id="cfg-idioma" data-cfg="idioma">
+              <option value="pt-BR">Português (Brasil)</option>
+              <option value="en-US">English (US)</option>
+              <option value="es-ES">Español</option>
+            </select>
+            <p class="aplica agora">Aplica na hora (voz e escuta).</p>
+          </div>
+          <!-- Áudio e microfone -->
+          <div class="secao-config" id="secao-config-audio" hidden>
+            <label for="cfg-sensibilidade">
+              Sensibilidade do microfone: <strong id="cfg-sensibilidade-valor">3.0</strong>
+            </label>
+            <input id="cfg-sensibilidade" data-cfg="sensibilidade" type="range" min="1" max="6" step="0.1" value="3" />
+            <p class="aplica agora">Aplica na hora.</p>
+            <label for="cfg-microfone">Microfone preferido (nome)</label>
+            <input id="cfg-microfone" data-cfg="microfone_nome" type="text" maxlength="120" placeholder="Ex.: DGM (deixe vazio para o padrão do Windows)" />
+            <p class="aplica agora">Aplica na hora, se o Jarvis encontrar esse aparelho no PC.</p>
+            <label class="interruptor">
+              <input id="cfg-ganho-automatico" data-cfg="ganho_automatico" type="checkbox" checked />
+              <span>Ganho automático (amplifica microfone baixo)</span>
+            </label>
+            <p class="aplica agora">Aplica na hora.</p>
+            <label class="interruptor">
+              <input id="cfg-avisar-sem-sinal" data-cfg="avisar_sem_sinal" type="checkbox" checked />
+              <span>Avisar se o microfone ficar sem sinal</span>
+            </label>
+            <p class="aplica reinicio">Aplica no próximo reinício.</p>
+          </div>
+          <!-- Voz -->
+          <div class="secao-config" id="secao-config-voz" hidden>
+            <label for="cfg-voz-perfil">Voz do Jarvis</label>
+            <select id="cfg-voz-perfil" data-cfg="voz_perfil">
+              <option value="masculina">Masculina (Antônio)</option>
+              <option value="feminina">Feminina (Francisca)</option>
+            </select>
+            <p class="aplica agora">Aplica na hora (próximas falas).</p>
+            <label for="cfg-voz-velocidade">
+              Velocidade da fala: <strong id="cfg-voz-velocidade-valor">175</strong>
+            </label>
+            <input id="cfg-voz-velocidade" data-cfg="voz_velocidade" type="range" min="120" max="240" step="1" value="175" />
+            <label for="cfg-voz-volume">
+              Volume da voz: <strong id="cfg-voz-volume-valor">100%</strong>
+            </label>
+            <input id="cfg-voz-volume" data-cfg="voz_volume" type="range" min="0" max="1" step="0.05" value="1" />
+            <p class="aplica reinicio">Velocidade e volume ficam guardados, mas a voz neural atual usa velocidade fixa — valem quando o Jarvis passar a usar estes ajustes.</p>
+            <label class="interruptor">
+              <input id="cfg-responder-voz-alta" data-cfg="responder_em_voz_alta" type="checkbox" checked />
+              <span>Responder em voz alta</span>
+            </label>
+            <p class="aplica reinicio">Aplica no próximo reinício.</p>
+          </div>
+          <!-- IA -->
+          <div class="secao-config" id="secao-config-ia" hidden>
+            <label class="interruptor">
+              <input id="cfg-modo-amigo" data-cfg="modo_amigo" type="checkbox" checked />
+              <span>Modo amigo (conversa natural, conselhos e piadas)</span>
+            </label>
+            <p class="aplica agora">Aplica na hora.</p>
+            <label for="cfg-palavra">Palavra de ativação</label>
+            <input id="cfg-palavra" data-cfg="palavra_ativacao" type="text" maxlength="20" pattern="[A-Za-z0-9]{2,20}" placeholder="jarvis" />
+            <p class="aplica agora">Aplica na hora.</p>
+            <label for="cfg-plano-gemini">Plano Gemini</label>
+            <select id="cfg-plano-gemini" data-cfg="plano_gemini">
+              <option value="auto">Automático (detectar sozinho)</option>
+              <option value="gratuito">Gratuito</option>
+              <option value="pro">Pro</option>
+            </select>
+            <p class="aplica reinicio">Aplica no próximo reinício (a detecção roda na abertura).</p>
+            <label class="interruptor">
+              <input id="cfg-usar-reserva" data-cfg="usar_reserva" type="checkbox" checked />
+              <span>Usar IAs gratuitas como reserva (Groq, OpenRouter, DeepSeek…)</span>
+            </label>
+            <p class="aplica reinicio">Aplica no próximo reinício.</p>
+          </div>
+          <!-- Atualizações -->
+          <div class="secao-config" id="secao-config-atualizacoes" hidden>
+            <label for="cfg-modo-atualizacoes">Modo de atualização</label>
+            <select id="cfg-modo-atualizacoes" data-cfg="modo_atualizacoes">
+              <option value="automatico">Automático (baixa e aplica ao reabrir)</option>
+              <option value="avisar">Só avisar</option>
+              <option value="desligado">Desligado (nunca procura)</option>
+            </select>
+            <p class="aplica agora">Vale já na próxima verificação de atualização.</p>
+            <label class="interruptor">
+              <input id="cfg-verificar-ao-abrir" data-cfg="verificar_ao_abrir" type="checkbox" checked />
+              <span>Verificar atualização ao abrir o Jarvis</span>
+            </label>
+            <p class="aplica reinicio">Aplica no próximo reinício.</p>
+            <div class="botoes-comando">
+              <button id="btn-verificar-agora" class="btn" type="button">Verificar agora</button>
+            </div>
+            <p class="nota">“Verificar agora” envia o comando ao Jarvis; o resultado aparece em Últimos comandos.</p>
+          </div>
+          <!-- Interface -->
+          <div class="secao-config" id="secao-config-interface" hidden>
+            <label for="cfg-tema">Tema</label>
+            <select id="cfg-tema" data-cfg="tema">
+              <option value="escuro">Escuro (Stark)</option>
+              <option value="claro">Claro</option>
+            </select>
+            <p class="aplica agora">Troca o tema deste painel na hora e guarda a preferência.</p>
+            <label for="cfg-cor-destaque">Cor de destaque</label>
+            <input id="cfg-cor-destaque" data-cfg="cor_destaque" type="color" value="#00D4FF" />
+            <p class="aplica agora">Aplica na hora no Jarvis e neste painel.</p>
+          </div>
+          <!-- Privacidade -->
+          <div class="secao-config" id="secao-config-privacidade" hidden>
+            <label class="interruptor">
+              <input id="cfg-sync-supabase" data-cfg="sync_supabase" type="checkbox" checked />
+              <span>Sincronização com o Supabase (painel ↔ Jarvis)</span>
+            </label>
+            <p class="aplica reinicio">Aplica no próximo reinício. Atenção: se desligar, o painel perde o contato com o Jarvis até você ligar de novo no PC.</p>
+            <label class="interruptor">
+              <input id="cfg-sync-conversas" data-cfg="sync_conversas" type="checkbox" checked />
+              <span>Enviar o texto das conversas para o painel</span>
+            </label>
+            <p class="aplica reinicio">Aplica no próximo reinício. Desligado, o painel mostra só status e eventos, sem o conteúdo do que foi falado.</p>
+          </div>
+          <!-- Desenvolvedor -->
+          <div class="secao-config" id="secao-config-desenvolvedor" hidden>
+            <p><strong>Versão do Jarvis no PC:</strong> <span id="dev-versao">—</span></p>
+            <p class="nota">A versão é a que o programa no PC publica no status. Se estiver vazia, o Jarvis está offline ou numa versão sem monitoramento.</p>
+            <div class="botoes-comando">
+              <button id="btn-copiar-diagnostico" class="btn" type="button">📋 Copiar diagnóstico do painel</button>
+              <button class="btn" type="button" data-comando="copiar_diagnostico">🖥️ Pedir diagnóstico do PC</button>
+            </div>
+            <p class="nota">“Pedir diagnóstico do PC” envia um comando ao Jarvis e o resultado aparece na lista de comandos (e na área de transferência do painel, se você clicar nele). O diagnóstico completo do PC, com o log do Windows, também está no botão “Copiar diagnóstico” dentro do Jarvis.</p>
+            <label class="interruptor">
+              <input id="cfg-modo-desenvolvedor" data-cfg="modo_desenvolvedor" type="checkbox" />
+              <span>Modo desenvolvedor</span>
+            </label>
+            <p class="aplica reinicio">Aplica no próximo reinício.</p>
+            <h3>Logs recentes (erros e configurações)</h3>
+            <ul id="lista-logs" class="lista"></ul>
+            <p id="logs-vazios" class="nota" hidden>Nenhum log de erro ou configuração ainda.</p>
+          </div>
+          <button type="submit" class="btn btn-primario btn-bloco">Salvar configurações</button>
+          <p id="config-feedback" class="feedback" role="status" hidden></p>
+        </form>
+      </section>
 
       <section class="cartao" aria-labelledby="titulo-atividade">
         <div class="cartao-cabecalho">
@@ -129,6 +293,13 @@
       </section>
     </div>
   </main>
+
+  <nav id="nav-inferior" class="nav-inferior" aria-label="Navegação do painel" hidden>
+    <button type="button" data-rolar="titulo-status">Status</button>
+    <button type="button" data-rolar="titulo-mic-teste">Microfone</button>
+    <button type="button" data-rolar="titulo-config">Configurações</button>
+    <button type="button" data-rolar="titulo-atividade">Atividade</button>
+  </nav>
 
   <footer>
     <p>Jarvis — Painel Admin · dados via Supabase · hospedado no Render</p>
