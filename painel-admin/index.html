@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jarvis — Painel Admin</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <header class="topo">
+    <div class="marca">
+      <div class="reator" aria-hidden="true"><span></span></div>
+      <div>
+        <h1>JARVIS</h1>
+        <p>Painel de controle</p>
+      </div>
+    </div>
+    <div class="topo-acoes">
+      <span id="usuario-email" class="usuario-email" hidden></span>
+      <button id="btn-sair" class="btn btn-fantasma" hidden>Sair</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Tela: falta conectar o Supabase (config.js ainda com placeholders) -->
+    <section id="tela-setup" class="cartao cartao-centro" hidden>
+      <h2>Falta conectar o Supabase</h2>
+      <p>O painel já está no ar, mas ainda não sabe onde fica o banco de dados do Jarvis. Falta só colar dois dados no arquivo <code>config.js</code>:</p>
+      <ol class="passos">
+        <li>Entre em <strong>supabase.com</strong> e abra o seu projeto.</li>
+        <li>No menu <strong>Settings &gt; API</strong>, copie a <strong>Project URL</strong> e a chave <strong>anon</strong>.</li>
+        <li>Cole os dois valores em <code>config.js</code> (nos lugares marcados <code>COLE_AQUI_...</code>) e publique de novo.</li>
+      </ol>
+      <p class="nota">O passo a passo completo, incluindo criar as tabelas e o login, está no arquivo <code>README-DEPLOY.md</code>. Use só a chave <strong>anon</strong> — nunca a <strong>service_role</strong>.</p>
+    </section>
+
+    <!-- Tela: login -->
+    <section id="tela-login" class="cartao cartao-centro" hidden>
+      <h2>Acesso do administrador</h2>
+      <p class="nota">Entre com o usuário criado no Supabase Authentication para monitorar e comandar o Jarvis.</p>
+      <form id="form-login">
+        <label for="login-email">E-mail</label>
+        <input id="login-email" type="email" autocomplete="email" required placeholder="voce@exemplo.com" />
+        <label for="login-senha">Senha</label>
+        <input id="login-senha" type="password" autocomplete="current-password" required placeholder="Sua senha" />
+        <button id="btn-entrar" type="submit" class="btn btn-primario btn-bloco">Entrar</button>
+      </form>
+      <div class="divisor"><span>ou</span></div>
+      <button id="btn-google" class="btn btn-google btn-bloco" type="button">Entrar com Google</button>
+      <button id="btn-cadastrar" class="btn btn-fantasma btn-bloco" type="button">Primeira vez? Criar minha conta de administrador</button>
+      <p id="login-erro" class="erro" role="alert" hidden></p>
+    </section>
+
+    <!-- Tela: painel (só aparece logado) -->
+    <div id="tela-painel" hidden>
+      <section class="cartao" aria-labelledby="titulo-status">
+        <div class="cartao-cabecalho">
+          <h2 id="titulo-status">Status do Jarvis</h2>
+          <span id="status-badge" class="badge badge-offline">verificando…</span>
+        </div>
+        <dl class="grade-status">
+          <div><dt>Versão</dt><dd id="st-versao">—</dd></div>
+          <div><dt>Microfone</dt><dd id="st-microfone">—</dd></div>
+          <div><dt>Sinal do microfone</dt><dd id="st-sinal">—</dd></div>
+          <div><dt>Plano Gemini</dt><dd id="st-plano">—</dd></div>
+          <div><dt>Ligado desde</dt><dd id="st-iniciado">—</dd></div>
+          <div><dt>Última atualização</dt><dd id="st-atualizado">—</dd></div>
+        </dl>
+        <div class="ultimos">
+          <p><strong>Último comando:</strong> <span id="st-comando">—</span></p>
+          <p><strong>Última resposta:</strong> <span id="st-resposta">—</span></p>
+          <p id="st-erro-linha" hidden><strong>Último erro:</strong> <span id="st-erro"></span></p>
+        </div>
+        <p class="nota">Atualiza sozinho a cada 10 segundos. “Online” = o Jarvis publicou status nos últimos 45 segundos.</p>
+      </section>
+
+      <div class="colunas">
+        <section class="cartao" aria-labelledby="titulo-config">
+          <h2 id="titulo-config">Configurações remotas</h2>
+          <p class="nota">O Jarvis lê estes ajustes a cada ciclo (cerca de 15 segundos) e aplica sem precisar reiniciar.</p>
+          <form id="form-config">
+            <label for="cfg-sensibilidade">
+              Sensibilidade do microfone: <strong id="cfg-sensibilidade-valor">3.0</strong>
+            </label>
+            <input id="cfg-sensibilidade" type="range" min="1" max="6" step="0.1" value="3" />
+            <label for="cfg-microfone">Microfone preferido (nome)</label>
+            <input id="cfg-microfone" type="text" maxlength="120" placeholder="Ex.: DGM (deixe vazio para o padrão do Windows)" />
+            <label class="interruptor">
+              <input id="cfg-modo-amigo" type="checkbox" checked />
+              <span>Modo amigo (conversa natural, conselhos e piadas)</span>
+            </label>
+            <label for="cfg-palavra">Palavra de ativação</label>
+            <input id="cfg-palavra" type="text" maxlength="20" pattern="[A-Za-z0-9]{2,20}" placeholder="jarvis" />
+            <button type="submit" class="btn btn-primario btn-bloco">Salvar configurações</button>
+            <p id="config-feedback" class="feedback" role="status" hidden></p>
+          </form>
+        </section>
+
+        <section class="cartao" aria-labelledby="titulo-comandos">
+          <h2 id="titulo-comandos">Comandos para o Jarvis</h2>
+          <div class="botoes-comando">
+            <button class="btn" type="button" data-comando="verificar_atualizacao">Verificar atualização</button>
+            <button class="btn" type="button" data-comando="testar_microfone">Testar microfone</button>
+            <button class="btn" type="button" data-comando="detectar_microfone">Detectar microfone</button>
+          </div>
+          <form id="form-comando" class="form-comando">
+            <input id="comando-texto" type="text" maxlength="500" placeholder="Comando livre (ex.: que horas são)" />
+            <button type="submit" class="btn btn-primario">Enviar</button>
+          </form>
+          <p id="comando-feedback" class="feedback" role="status" hidden></p>
+          <h3>Últimos comandos</h3>
+          <ul id="lista-comandos" class="lista"></ul>
+        </section>
+      </div>
+
+      <section class="cartao" aria-labelledby="titulo-atividade">
+        <div class="cartao-cabecalho">
+          <h2 id="titulo-atividade">Atividade</h2>
+          <div class="abas" role="tablist">
+            <button id="aba-eventos" class="aba ativa" type="button" role="tab">Eventos</button>
+            <button id="aba-conversas" class="aba" type="button" role="tab">Conversas</button>
+            <button id="aba-memorias" class="aba" type="button" role="tab">Memórias</button>
+          </div>
+        </div>
+        <ul id="lista-atividade" class="lista"></ul>
+        <p id="atividade-vazia" class="nota" hidden>Nada por aqui ainda. Assim que o Jarvis publicar algo, aparece nesta lista.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <p>Jarvis — Painel Admin · dados via Supabase · hospedado no Render</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
