@@ -1,0 +1,31 @@
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+github_repos/
+_backup_mark_vii/
+jarvis_sounds/tts_cache/
+*.db-shm
+*.db-wal
+
+# v1.6.0 (segurança): dados pessoais e locais nunca vão para o GitHub
+*.db
+*.sqlite
+logs/
+*.log
+configuracoes.json
+jarvis_sounds/tts_cache/
+
+# v1.7.0: perfil da janela da esfera e uso local do ElevenLabs
+.esfera-perfil/
+jarvis_sounds/elevenlabs_uso.json
+
+# v1.7.0: pasta de trabalho e estado do cérebro Claude (arquivos gerados, log da trava)
+cerebro/
+
+# v1.7.0: modelos da voz local (Piper, ~63 MB cada). Baixar de novo: python -m piper.download_voices --download-dir vozes pt_BR-cadu-medium pt_BR-faber-medium
+vozes/*.onnx
+
+# v1.7.0: amostras de voz para comparar (geradas, podem ser apagadas)
+amostras-voz/

@@ -1,0 +1,267 @@
+﻿============================================================
+  J.A.R.V.I.S. - LEIA-ME PRIMEIRO
+============================================================
+
+COMO ABRIR O JARVIS (bem simples):
+
+1) Baixe o arquivo Jarvis-Programa.zip e EXTRAIA a pasta
+   (botao direito no zip -> "Extrair tudo...").
+   Guarde a pasta extraida onde quiser, por exemplo na
+   Area de Trabalho ou em Documentos. NAO abra de dentro
+   do zip - precisa extrair primeiro.
+
+2) Dentro da pasta, de DOIS CLIQUES em:
+      CLIQUE-PARA-ABRIR-O-JARVIS.bat
+
+3) NA PRIMEIRA VEZ ele instala tudo sozinho (Python,
+   dependencias) - pode demorar alguns minutos e precisa
+   de internet. Ele tambem vai pedir duas coisas no final:
+   - Seu nome (e como o Jarvis vai te chamar);
+   - A chave gratuita do Google Gemini: abra no navegador
+     https://aistudio.google.com/apikey , entre com sua
+     conta Google, crie a chave e cole no Jarvis.
+   Depois disso, ele cria sozinho o atalho "Jarvis" na
+   sua Area de Trabalho.
+
+4) DAS PROXIMAS VEZES e so clicar de novo no
+   CLIQUE-PARA-ABRIR-O-JARVIS.bat (ou no atalho "Jarvis"
+   da Area de Trabalho). Ele abre rapidinho, sem instalar
+   nada de novo.
+
+SE O WINDOWS MOSTRAR UM AVISO DE SEGURANCA
+("O Windows protegeu o seu computador"):
+   Isso e normal para programas novos baixados da internet.
+   Clique em "Mais informacoes" e depois em
+   "Executar assim mesmo".
+
+COMO FALAR COM O JARVIS:
+   - Com o Jarvis aberto, clique em "Iniciar Assistente";
+   - Diga "Jarvis" e, depois da resposta dele, de o comando.
+   - Da para falar tudo de uma vez: "Jarvis, que horas sao".
+
+NOVIDADE - MUSICA PREFERIDA NO SPOTIFY:
+   - Diga: "Minha musica preferida e Bohemian Rhapsody do Queen"
+     (ele guarda na memoria, para sempre);
+   - Outro dia, diga: "Toca minha musica preferida no Spotify"
+     (ele abre o app do Spotify e coloca a musica);
+   - Tambem da para pedir direto: "Toca Imagine no Spotify";
+   - E perguntar: "Qual e minha musica preferida?".
+
+NOVIDADES DA VERSAO 1.2.0:
+
+1) MICROFONE CORRIGIDO: antes, se o microfone ficasse sem sinal por
+   alguns segundos, o Jarvis trocava SOZINHO para o microfone padrao do
+   Windows - mesmo voce tendo escolhido outro na tela. Era por isso que
+   sua voz nao era captada. Agora:
+   - o microfone que voce escolhe NUNCA e trocado sozinho;
+   - a escolha so vale quando o aparelho realmente abre (se falhar, o
+     Jarvis avisa na tela em vez de fingir que deu certo);
+   - microfone "baixinho" ganha reforco automatico de volume;
+   - o painel mostra o aparelho ativo e avisa "sem sinal" com a
+     orientacao (botao de mudo do fone, permissao do Windows, aparelho
+     certo selecionado);
+   - tem botao TESTAR no painel e nas Configuracoes, e um teste rapido
+     roda sozinho quando o Jarvis abre.
+
+2) CONFIGURACOES ESTILO JOGO/APP: o botao de engrenagem no topo do
+   Jarvis abre a tela de Configuracoes (Geral, Audio e Microfone, Voz,
+   Inteligencia Artificial, Atualizacoes, Interface, Privacidade e
+   Desenvolvedor). Tudo fica guardado no arquivo configuracoes.json
+   desta pasta - e suas escolhas NUNCA sao apagadas nas atualizacoes.
+
+3) ATUALIZACOES AUTOMATICAS ESTILO LAUNCHER DE JOGO: o Jarvis procura
+   versoes novas sozinho (modo nas Configuracoes: automatico, so avisar
+   ou desligado). No modo automatico ele baixa, confere a seguranca do
+   arquivo e aplica a novidade ao fechar e reabrir - sem desinstalar
+   nada, mantendo configuracoes, memoria e chave. A versao anterior
+   fica guardada na pasta backup-pre-update, por seguranca.
+
+4) GEMINI PRO E IAS GRATUITAS: hoje o Jarvis usa a chave gratuita do
+   Gemini. Quando voce tiver o Gemini Pro, ele DETECTA sozinho pela sua
+   chave (e mostra "Gemini: plano Pro detectado" no topo da janela),
+   passa a usar o modelo Pro e libera os recursos do Pro - sem voce
+   mexer em nada. E se o Gemini acabar a cota ou falhar, ele pode usar
+   outras IAs gratuitas como reserva (Groq, OpenRouter, DeepSeek,
+   Hugging Face, Mistral): basta colar a chave gratuita de cada uma no
+   arquivo .env (o .env.example explica onde pegar cada chave de
+   graca). Sem chave, aquela IA fica desligada.
+
+NOVIDADES DA VERSAO 1.2.1 (o que voce pediu depois de testar):
+
+1) MICROFONE CERTO AO ABRIR: agora o Jarvis ja abre ligado no seu
+   microfone conectado (o DGM). Antes, ele escolhia por uma lista de
+   palavras e podia abrir em outro microfone. Agora a ordem e:
+   - primeiro, o microfone que voce escolheu da ultima vez (ele guarda
+     o NOME do aparelho, entao lembra mesmo depois de reiniciar);
+   - se voce nunca escolheu, o microfone padrao do Windows (o seu DGM,
+     se ele for o padrao no Windows);
+   - as outras opcoes continuam na lista, cada microfone aparece uma
+     vez so, com nome limpo.
+   Se o microfone guardado nao estiver ligado, ele usa o padrao do
+   Windows e AVISA na tela, sem fingir.
+
+2) MEDIDOR AO VIVO: o medidor de nivel/sensibilidade ja funciona
+   assim que a janela abre, antes de clicar em "Iniciar Assistente".
+   Trocou o microfone na lista? O medidor troca junto, na hora, e a
+   linha de saude mostra o nome do aparelho que esta medindo. Fale
+   perto do microfone e veja o medidor se mexer. O botao TESTAR tambem
+   funciona antes de iniciar o assistente.
+
+3) CONVERSA COMO AMIGO: chame "Jarvis" e ele responde pelo seu nome e
+   fica na conversa - voce pode continuar falando sem repetir "Jarvis"
+   por alguns segundos. Tudo que voce fala fica guardado na memoria
+   dele (inclusive comandos), e ele usa isso para lembrar de voce.
+   Experimente:
+   - "Jarvis, me da um conselho"
+   - "Jarvis, conta uma piada" (depois: "outra piada")
+   - "Jarvis, o que voce acha disso?"
+   - "Estou cansado" / "Estou triste" (ele acolhe e conversa)
+   - "Minha musica preferida e ..." e depois "Toca minha musica
+     preferida no Spotify"
+   Mesmo sem internet ou sem cota do Gemini, ele continua conversando
+   como amigo, sem repetir a mesma frase.
+
+
+NOVIDADES DA VERSAO 1.3.0 (microfone definitivo + Painel Admin):
+
+1) MICROFONE NA TAXA NATIVA: achamos o problema que sobrava. O medidor
+   abria o microfone do jeito certo, mas a CAPTACAO pedia um formato que
+   a entrada WASAPI do aparelho costuma recusar ou entregar em silencio
+   (mono forcado). Agora o Jarvis abre o microfone no formato nativo dele
+   (ex.: 48 kHz) e converte por dentro. Se uma entrada nao abrir ou ficar
+   sem sinal, ele tenta o MESMO microfone por outra via do Windows
+   (DirectSound/MME) e AVISA na tela - nunca troca calado para outro.
+
+2) BOTAO "DETECTAR MEU MICROFONE": no painel de audio. Aperte, fale por
+   uns 3 segundos perto do seu microfone (o DGM), e o Jarvis testa cada
+   aparelho, escolhe o que capta sua voz de verdade e guarda a escolha
+   pelo nome. Na primeira abertura ele oferece fazer isso sozinho.
+
+3) DIAGNOSTICO VISIVEL: a linha do microfone mostra aparelho, via
+   (WASAPI/MME) e taxa. Se algo der errado, aperte "Copiar diagnostico"
+   e cole na conversa com o Dog - ou o botao "Logs" abre a pasta com
+   diagnostico-jarvis.txt. Nada de erro escondido.
+
+4) PAINEL ADMIN NA NUVEM: ja esta no ar e conectado (ver v1.3.1
+   abaixo). Dentro desta pasta, em "painel-admin", tambem esta o
+   codigo do site, so como copia.
+
+
+NOVIDADES DA VERSAO 1.3.1 (ja conectado ao Painel Admin):
+
+   O Jarvis ja vem PRE-CONECTADO ao seu Painel Admin e ao seu banco
+   Supabase - nao precisa configurar nada. O monitoramento ja vem
+   LIGADO: ao abrir o Jarvis e clicar em "Iniciar Assistente", ele
+   sincroniza sozinho (status, microfone, eventos, memoria) e aceita
+   ajustes e comandos enviados pelo painel.
+
+   SEU PAINEL (salve nos favoritos):
+      https://jarvis-painel-admin.onrender.com
+
+   PRIMEIRA VEZ NO PAINEL:
+   1) Abra o link acima;
+   2) Preencha e-mail seu-email@exemplo.com e escolha uma senha;
+   3) Clique em "Primeira vez? Criar minha conta de administrador";
+   4) Abra seu e-mail e confirme pelo link que chegar;
+   5) Volte ao painel e clique em "Entrar".
+   So os seus e-mails conseguem ser administrador - ninguem mais ve
+   nada do seu Jarvis. Depois e so entrar com e-mail e senha.
+
+   PARA DESLIGAR o monitoramento um dia: no Jarvis, Configuracoes >
+   Privacidade > desmarque "Monitoramento + Painel Admin". O Jarvis
+   continua funcionando normal, 100% no seu PC.
+
+NOVIDADES DA VERSAO 1.3.2 (microfone de verdade + painel v2):
+
+   MICROFONE: o caminho antigo de captura (que forçava mono e o
+   Windows recusava) foi removido de vez - agora so existe a captura
+   nativa. O medidor de nivel NAO para mais quando o assistente esta
+   esperando: ele sobe quando voce fala e cai no silencio, o tempo
+   todo. Microfone baixo tambem foi corrigido: o Jarvis nao ignora
+   mais voz quieta (o limiar nao sobe mais junto com a sua voz).
+   Botao "Testar" agora faz um teste de fala de 3 segundos e diz se
+   ouviu voce, com o pico em RMS.
+
+   PAINEL ADMIN v2 (https://jarvis-painel-admin.onrender.com):
+   login e cadastro por e-mail, Google ou GitHub (se o botao de
+   Google/GitHub aparecer cinza, aquele login ainda nao foi ativado
+   no Supabase - use e-mail). Login por telefone ainda nao existe
+   (precisa de SMS pago). O painel agora tem MUITAS configuracoes:
+   Geral, Audio e Microfone, Voz, IA, Atualizacoes, Interface (tema
+   claro/escuro), Privacidade e Desenvolvedor; funciona no celular;
+   e tem "Testar meu microfone" (testa o microfone do navegador).
+   Rode o arquivo painel-admin/supabase/schema.sql de novo no
+   Supabase para criar as novas colunas de configuracao. No painel,
+   o botao "Pedir diagnostico do PC" traz o diagnostico do Jarvis
+   para voce copiar.
+
+NOVIDADES DA VERSAO 1.3.3 (microfone sem reconectar + "Jarvis" de
+qualquer jeito):
+
+   MICROFONE SEM "RECONECTANDO" EM LOOP: o erro que fazia o
+   microfone reconectar sem parar foi achado - a leitura engolia
+   todo erro e virava loop infinito de pedacos vazios, sem nenhuma
+   frase completar. Agora erro passageiro (um pedaco perdido) nao
+   reabre nada nem mostra "Reconectando"; so falha de verdade
+   reabre o fluxo NO MESMO microfone (nunca troca sozinho), com
+   espera crescente, e a tela mostra "Microfone: OK / ultimo erro:
+   <resumo> (x vezes)". Todo erro de captura fica registrado no
+   diagnostico copiavel.
+
+   WAKE "JARVIS" DE QUALQUER JEITO: fale "Jarvis" do jeito que
+   sair - "jarvis", "javis", "jar vis", "ja vis", "xavis",
+   "charles", "jarbas", "iarvis" - o Jarvis entende e responde.
+   E a tela agora mostra TUDO o que ele ouve, mesmo sem o nome:
+   "Ouvi: <o que voce falou> (wake: sim/nao - motivo)". Se ele
+   nao responder, voce ve na hora se ele nao ouviu ou nao
+   entendeu. O botao "Testar" tambem mostra a transcricao do que
+   voce falou ("Voce disse: ...").
+
+NOVIDADES DA VERSAO 1.3.4 (conversa continua, como um amigo):
+
+   CONVERSA CONTINUA: diga "Jarvis" UMA vez e a conversa fica
+   aberta por 2 minutos (renova a cada fala sua e a cada resposta
+   dele). Depois disso, fale o que quiser SEM repetir o nome: ele
+   responde qualquer coisa - pergunta, desabafo, comentario,
+   pedido. A tela mostra "CONVERSA ATIVA (Ns) // PODE FALAR" ou
+   "EM ESPERA // DIGA JARVIS PARA ATIVAR". A conversa so fecha
+   com silencio longo, com "tchau" / "encerrar conversa", ou pelo
+   botao. Se expirar, diga "Jarvis, continua" e ele volta de onde
+   parou, lembrando do ultimo assunto.
+
+   ELE PERGUNTA DE VOLTA: se voce falar algo vago ("toca aquela
+   musica"), ele pergunta qual - "a sua preferida ou outra?" - em
+   vez de dizer "nao entendi" e morrer. Quando voce ensina algo
+   novo ("minha musica preferida e ..."), ele guarda e confirma:
+   "Anotei que...". O resumo do que ele aprendeu na conversa
+   aparece no painel admin.
+
+   VOZ MELHOR CAPTADA: pausa natural no meio da frase nao corta
+   mais a frase (ele espera 1,2 s de silencio para fechar); frases
+   de ate 10 s cabem inteiras. Se ele nao pegar o final, ele pede
+   para repetir ("nao peguei o final, pode repetir?") em vez de
+   ficar em silencio. Na tela de Configuracoes > Audio tem o
+   ajuste "Pausa para fechar a frase".
+
+   BUGS ARRUMADOS: "parece bom" / "parabens" / "chegada" nao
+   param mais o Jarvis (o gatilho de parar so vale com a palavra
+   inteira); "cancela o timer" nao encerra mais a conversa; erros
+   de comando nao matam o turno; e os erros silenciosos do caminho
+   ouvir > entender > responder agora ficam registrados no log.
+
+TESTE RAPIDO DESTA VERSAO - ROTEIRO DE CONVERSA (5 turnos, sem
+repetir "Jarvis"):
+   1) "Jarvis" - ele responde e a tela mostra CONVERSA ATIVA.
+   2) "Que horas sao?" - ele responde a hora.
+   3) "E me conta uma piada?" - ele conta (sem voce dizer Jarvis).
+   4) Ele pode perguntar algo de volta - responda normalmente.
+   5) "Tchau" - ele se despede e a conversa fecha.
+   Extra: fale "toca aquela musica" - ele deve perguntar QUAL
+   musica, e quando voce responder so o nome, ele toca.
+   Extra 2: espere 2 minutos sem falar e diga "Jarvis, continua"
+   - ele volta lembrando do ultimo assunto.
+   Se algo falhar, aperte "Copiar diagnostico", cole para o Dog e
+   diga em qual passo foi.
+
+
+BOM USO!

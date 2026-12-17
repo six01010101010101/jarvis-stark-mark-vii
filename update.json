@@ -1,0 +1,7 @@
+{
+  "_como_publicar": "Para publicar uma versão nova: 1) gere o zip do projeto (sem .venv, sem .env, sem jarvis_memory.db), 2) calcule o sha256 do zip (PowerShell: Get-FileHash .\\jarvis-novo.zip -Algorithm SHA256), 3) suba o zip em uma Release do GitHub em six01010101010101/jarvis-stark-mark-vii, 4) atualize os campos abaixo neste arquivo, na raiz do repositório (branch main). O Jarvis baixa este manifesto de raw.githubusercontent.com/six01010101010101/jarvis-stark-mark-vii/main/update.json e se atualiza sozinho, conforme o modo em configuracoes.json.",
+  "notes": "Versão 1.7.0: a cara nova do Jarvis é a Esfera — núcleo de partículas na sua cor, anel orbital, legenda da resposta, relógio e dock. Uma janela só (a antiga some), engrenagem com todas as informações e configurações, segure espaço (ou o botão do microfone) para falar, T digita, N conversa nova, H conversa escrita, G engrenagem, F tela cheia. Variedade Jarvis de vozes graves e naturais (grave é o padrão), fala começando pela primeira frase, cotações e leads na hora com cartões, transcrição pelo Whisper da placa de vídeo, tempo de cada resposta medido.",
+  "sha256": "",
+  "url": "",
+  "version": "1.7.0"
+}
