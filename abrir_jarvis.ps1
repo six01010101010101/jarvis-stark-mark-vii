@@ -91,7 +91,7 @@ if (-not (Test-Path '.env')) {
     Write-Host 'Arquivo de configuracao (.env) criado.'
 }
 # Monitoramento/Painel Admin (opcional): preencha SUPABASE_URL e SUPABASE_ANON_KEY no .env com o SEU
-# projeto Supabase (veja COMO-CONFIGURAR.md). O Jarvis nao vem conectado ao projeto de ninguem.
+# projeto Supabase (veja INSTALAR.md). O Jarvis nao vem conectado ao projeto de ninguem.
 
 $apiKey = Get-EnvValue 'GEMINI_API_KEY'
 $userName = Get-EnvValue 'JARVIS_USER_NAME'

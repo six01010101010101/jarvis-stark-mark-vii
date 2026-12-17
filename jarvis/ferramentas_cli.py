@@ -16,6 +16,7 @@ from __future__ import annotations
 import json
 import os
 import sys
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -127,6 +128,10 @@ def imagem(texto: str) -> str:
         r = subprocess.run([str(py), str(gerador), str(pedidos)], cwd=str(AGENCIA_PASTA), capture_output=True, text=True,
                            encoding="utf-8", errors="replace", timeout=900,
                            creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+    except subprocess.TimeoutExpired:
+        return "Não consegui gerar a imagem agora (a placa de vídeo demorou demais)."
+    except OSError:
+        return "Não consegui gerar a imagem agora (o gerador de imagens da Agência não abriu)."
     finally:
         try:
             pedidos.unlink()

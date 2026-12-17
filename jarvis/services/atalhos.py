@@ -11,6 +11,7 @@ from __future__ import annotations
 import json
 import logging
 import time
+import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
@@ -62,7 +63,7 @@ def _moedas() -> dict[str, dict[str, float]]:
 
 def _bolsa(codigo: str) -> dict[str, float]:
     def buscar() -> dict[str, float]:
-        alvo = urllib.request.quote(codigo, safe="")
+        alvo = urllib.parse.quote(codigo, safe="")
         d = _json(f"https://query1.finance.yahoo.com/v8/finance/chart/{alvo}?range=1d&interval=1d")
         meta = d["chart"]["result"][0]["meta"]
         preco = float(meta["regularMarketPrice"])

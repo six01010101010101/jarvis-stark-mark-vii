@@ -5,7 +5,7 @@ from __future__ import annotations
 from pathlib import Path
 from jarvis.commands.registry import Command, CommandContext, Outcome
 
-BOOT_JARVIS_MP3 = Path(r"c:\Users\SEU_USUARIO\Downloads\InteligenciaArtificial-IA-main\InteligenciaArtificial-IA-main\Jarvis_1.0\BootJarvis.MP3")
+BOOT_JARVIS_MP3 = Path(__file__).resolve().parents[2] / "assets" / "BootJarvis.MP3"   # vem junto com o Jarvis
 
 
 def _house_party(ctx: CommandContext, _utterance: str) -> Outcome:
@@ -67,8 +67,8 @@ def _virtual_tour(ctx: CommandContext, _utterance: str) -> Outcome:
 def _movie_audio(ctx: CommandContext, _utterance: str) -> Outcome:
     if BOOT_JARVIS_MP3.exists():
         ctx.reply("Transmitindo gravação do áudio clássico da armadura Mark, senhor Ken.")
-        from jarvis.services.neural_speaker import _play_mp3_native
-        _play_mp3_native(BOOT_JARVIS_MP3)
+        from jarvis.speech.native_player import play_mp3_native
+        play_mp3_native(BOOT_JARVIS_MP3)
     else:
         ctx.reply("Ao seu dispor, senhor Ken. Áudio clássico executado nos subsistemas de fala.")
     return Outcome.CONTINUE

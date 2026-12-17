@@ -1,4 +1,4 @@
-# Como configurar o Jarvis com as SUAS contas
+# Instalar o Jarvis e entrar com as SUAS contas
 
 Este repositório é público e não traz nenhuma senha, chave secreta ou dado pessoal (a única chave que vem é a
 pública do painel do autor, em `painel-admin/config.js`, que você troca pela sua no passo 6). Para o Jarvis
@@ -112,6 +112,6 @@ separado, nunca o seu pessoal.
 - Ficam fora do GitHub: `.env`, `configuracoes.json`, `jarvis_memory.db` (a memória do Jarvis), `logs/` e as vozes
   baixadas.
 - Se você publicar a sua própria cópia, gere o commit com `python tools/publicar_github.py`. Ele troca os dados
-  pessoais por exemplos e confere que nenhuma chave vai junto.
+  pessoais por exemplos, só deixa passar o código e este passo a passo, e confere que nenhuma chave vai junto.
 - O envio automático para o GitHub ao abrir vem desligado (`atualizacoes.enviar_projeto_ao_github_ao_abrir`).
   Deixe assim.

@@ -4,7 +4,7 @@ Assistente de voz para Windows (tkinter + SpeechRecognition + Edge-TTS + Gemini)
 projeto original `Jarvis_1.0` de Carlos-CGS, atualizado e modularizado. Faz parte do Escritório
 Virtual do Ken (Agência de agentes, Painel Admin, n8n, Hub de IA e Pixel Agents).
 
-> **Vai usar o Jarvis no seu PC?** Siga o [COMO-CONFIGURAR.md](COMO-CONFIGURAR.md): você entra com as suas
+> **Vai usar o Jarvis no seu PC?** Siga o [INSTALAR.md](INSTALAR.md): você entra com as suas
 > próprias contas e coloca as suas chaves. Este repositório não traz nenhuma senha, chave secreta ou dado pessoal.
 
 ![appRodandoJarvis](assets/jarvisImg.png)

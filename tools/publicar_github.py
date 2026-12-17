@@ -32,6 +32,21 @@ AMBIENTE_GIT = {**os.environ, "GCM_INTERACTIVE": "never", "GIT_TERMINAL_PROMPT":
 PODE_TER_SUPABASE = {"painel-admin/config.js"}   # o painel no ar lê daqui o endereço e a chave pública (anon)
 NUNCA_PUBLICAR = re.compile(r"(^|/)(\.env|configuracoes\.json)$|\.(db|sqlite|log)$"
                             r"|^(logs|cerebro|amostras-voz|\.esfera-perfil)/|^vozes/.*\.onnx$")
+# Regra do Ken (17/12): no GitHub vai só o código e o passo a passo de instalar e entrar em cada coisa. Arquivo
+# novo fora desta lista faz o script parar: entra aqui só depois de conferido.
+CODIGO = re.compile(r"""(?xi)^(?:
+      (?:README|INSTALAR)\.md | LEIA-ME[^/]*\.txt | requirements[^/]*\.txt
+    | [^/]+\.(?:py|pyw|bat|cmd|ps1|spec) | pytest\.ini | update\.json | Jarvis\.exe | \.env\.example | \.gitignore
+    | jarvis/.+\.(?:py|css|html|js|svg|json)
+    | tests/.+\.(?:py|json|txt)
+    | web/.+\.(?:css|html|js|svg|png|ico|json)
+    | painel-admin/.+\.(?:css|html|js|md|sql|ya?ml|json|svg|png|ico)
+    | tools/.+\.(?:bat|cs|csproj|ps1|py|json)
+    | assets/[^/]+\.(?:mp3|wav|png|ico|svg|jpg)
+    | jarvis_sounds/[^/]+\.wav
+    | vozes/[^/]+\.onnx\.json
+    | integrations/.+
+)$""")
 DOMINIOS_PESSOAIS = r"(?:gmail|googlemail|hotmail|outlook|live|yahoo|icloud|bol|uol|terra)\.com(?:\.br)?"
 EMAIL_PESSOAL = re.compile(rf"[A-Za-z0-9._%+-]+@{DOMINIOS_PESSOAIS}", re.IGNORECASE)
 SUPABASE = re.compile(r"\beyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}|https://[a-z0-9]{15,}\.supabase\.co")
@@ -142,13 +157,13 @@ def ajustar_para_publico(caminho: str, texto: str) -> str:
     if caminho == ".env.example":
         t = re.sub(r"(?ms)^# Monitoramento \+ Painel Admin Supabase.*?(?=^SUPABASE_URL=)",
                    "# Monitoramento + Painel Admin na nuvem (opcional): crie o SEU projeto grátis em supabase.com e cole\n"
-                   "# aqui a Project URL e a chave \"anon public\" (Project Settings > API). Passo a passo: COMO-CONFIGURAR.md.\n"
+                   "# aqui a Project URL e a chave \"anon public\" (Project Settings > API). Passo a passo: INSTALAR.md.\n"
                    "# NUNCA coloque aqui a chave \"service_role\" (ela é secreta e dá acesso total ao banco).\n", t)
-        t = re.sub(r"(?m)^(SUPABASE_URL|SUPABASE_ANON_KEY)=.*$", r"\1=", t)
+        t = re.sub(r"(?m)^([A-Za-z_][A-Za-z0-9_]*)=.*$", r"\1=", t)   # regra do Ken: o .env.example vai só com os nomes
     elif caminho == "abrir_jarvis.ps1":
         t = re.sub(r"(?s)# Monitoramento/Painel Admin \(v1\.3\.1\).*?Set-EnvValue 'SUPABASE_ANON_KEY' '[^']*'\n\}\n",
                    "# Monitoramento/Painel Admin (opcional): preencha SUPABASE_URL e SUPABASE_ANON_KEY no .env com o SEU\n"
-                   "# projeto Supabase (veja COMO-CONFIGURAR.md). O Jarvis nao vem conectado ao projeto de ninguem.\n", t)
+                   "# projeto Supabase (veja INSTALAR.md). O Jarvis nao vem conectado ao projeto de ninguem.\n", t)
     elif caminho == "tests/test_v131_preconectado.py":
         t = re.sub(r'(?m)^SUPABASE_URL_ESPERADA = ".*"$', 'SUPABASE_URL_ESPERADA = "https://projeto-teste.supabase.co"', t)
         t = t.replace("pacote já pré-conectado ao Supabase/Painel do Ken.",
@@ -185,6 +200,12 @@ def conferir(conteudo: dict[str, bytes], proibidos: list[str]) -> list[str]:
     for caminho, dados in sorted(conteudo.items()):
         if NUNCA_PUBLICAR.search(caminho):
             problemas.append(f"{caminho}: arquivo pessoal/local não pode ir")
+        elif not CODIGO.search(caminho):
+            problemas.append(f"{caminho}: fora da lista do que pode ir (só o código e o passo a passo)")
+        if caminho == ".env.example":
+            problemas += [f"{caminho}:{n}: valor preenchido (o .env.example vai só com os nomes)"
+                          for n, linha in enumerate(dados.decode("utf-8", "replace").splitlines(), 1)
+                          if re.match(r"\s*[A-Za-z_][A-Za-z0-9_]*\s*=\s*\S", linha)]
         if len(dados) > 50 * 1024 * 1024:
             problemas.append(f"{caminho}: maior que 50 MB")
         if not eh_texto(dados):

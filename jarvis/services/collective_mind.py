@@ -114,7 +114,7 @@ class JarvisCollectiveMind:
         try:
             from google import genai
             client = genai.Client()
-            model = os.getenv("GEMINI_MODEL", "gemini-2.0-flash")
+            model = os.getenv("GEMINI_MODEL", "").strip() or "gemini-2.0-flash"   # vazio no .env = padrão
             resp = client.models.generate_content(model=model, contents=full_prompt)
             if resp and resp.text:
                 return re.sub(r"[*#`]+", "", resp.text).strip()

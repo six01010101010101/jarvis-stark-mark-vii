@@ -15,6 +15,7 @@ import logging
 import os
 import threading
 import urllib.error
+import urllib.parse
 import urllib.request
 from datetime import datetime
 from pathlib import Path
@@ -74,7 +75,7 @@ def sintetizar(texto: str, destino: Path) -> bool:
         "text": texto, "model_id": c.get("elevenlabs_modelo") or "eleven_flash_v2_5",
         "voice_settings": {"stability": 0.5, "similarity_boost": 0.75, "speed": round(velocidade, 2)},
     }).encode("utf-8")
-    voz = urllib.request.quote(str(c["elevenlabs_voz_id"]), safe="")
+    voz = urllib.parse.quote(str(c["elevenlabs_voz_id"]), safe="")
     req = urllib.request.Request(
         f"https://api.elevenlabs.io/v1/text-to-speech/{voz}?output_format=mp3_44100_64", data=corpo,
         headers={"xi-api-key": os.environ.get(VARIAVEL, ""), "Content-Type": "application/json", "Accept": "audio/mpeg"},

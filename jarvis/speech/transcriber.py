@@ -34,7 +34,6 @@ def _chave_da_biblioteca() -> str:
 
 
 _CHAVE_DA_BIBLIOTECA = _chave_da_biblioteca()
-CHROMIUM_KEY = _CHAVE_DA_BIBLIOTECA   # nome antigo, mantido por compatibilidade
 
 
 def chave_do_google() -> str:
