@@ -1,0 +1,14 @@
+# Blueprint do Render — Painel Admin do Jarvis (site estático, sem build).
+# No render.com: New > Blueprint, apontando para o repositório que contém
+# esta pasta. Antes (ou depois) do deploy, cole a URL e a chave anon do
+# Supabase em config.js — veja o README-DEPLOY.md.
+services:
+  - type: web
+    name: jarvis-painel-admin
+    env: static
+    buildCommand: echo "Painel estatico: nada para compilar"
+    staticPublishPath: .
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html

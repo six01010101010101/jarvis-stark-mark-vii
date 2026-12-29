@@ -1,0 +1,30 @@
+J.A.R.V.I.S. v1.4.0 - MEGA ATUALIZACAO
+======================================
+
+COMO ABRIR
+- Clique duas vezes no atalho "Jarvis" da Area de Trabalho (ou no Menu Iniciar > J.A.R.V.I.S).
+- Ou clique em Jarvis.exe nesta pasta. Se o Jarvis ja estiver aberto, ele so traz a janela para frente.
+- Na primeira vez (sem .venv), o Jarvis.exe roda a instalacao sozinho e depois abre.
+- O microfone liga sozinho e prefere o DGM20. Para trocar, use a lista de microfones na janela.
+
+BOTOES NOVOS
+- CONVERSAR: abre a conversa sem precisar dizer "Jarvis".
+- ESCRITORIO: abre o escritorio virtual (Pixel Agents).
+- CLAUDE CODE: digita uma tarefa e manda para o Claude Code pelo n8n.
+- MEMORIA: guarda um registro na memoria compartilhada.
+A linha de estado embaixo do titulo mostra: ouvindo, conversa ativa (segundos), pensando,
+falando, microfone, IA usada e erros.
+
+O QUE PRECISA ESTAR LIGADO
+- Docker Desktop com n8n (5678): memoria compartilhada pelo webhook e Claude Code.
+  Sem ele, o Jarvis continua e guarda a memoria direto no arquivo CONTEXTO.md.
+- Bridge do Claude Code (5679): o Jarvis avisa se estiver desligada.
+- Pixel Agents (3100): escritorio virtual.
+- Sem internet ou sem Gemini: o Jarvis usa o Hub local (LiteLLM 4000) e o Ollama, se estiverem ligados.
+
+DESINSTALAR
+- DESINSTALAR-JARVIS.bat remove so os atalhos e o inicio automatico.
+  Nao apaga .env, configuracoes, banco, memoria nem logs.
+
+LOGS
+- logs\diagnostico-jarvis.txt (maximo 1 MB, guarda 3 copias, sem senhas nem chaves).

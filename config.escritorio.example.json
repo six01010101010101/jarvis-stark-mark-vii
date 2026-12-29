@@ -1,0 +1,13 @@
+{
+  "_leia": "Renomeie para config.escritorio.json para integrar o Jarvis ao seu próprio Escritório Virtual (Agência, n8n, Hub de IA, Pixel Agents, AdsPower/Dolphin).",
+  "ativo": false,
+  "agencia_url": "http://127.0.0.1:5680",
+  "n8n_url": "http://127.0.0.1:5678",
+  "hub_ia_url": "http://127.0.0.1:4000",
+  "ollama_url": "http://127.0.0.1:11434",
+  "pixel_ponte_url": "http://127.0.0.1:3101",
+  "pixel_ui_url": "http://127.0.0.1:3100",
+  "claude_bridge_url": "http://127.0.0.1:5679",
+  "adspower_url": "http://127.0.0.1:50325",
+  "dolphin_url": "http://127.0.0.1:3001"
+}

@@ -1,0 +1,47 @@
+J.A.R.V.I.S. v1.5.0 - AMBIENTE TOTAL
+====================================
+
+O QUE MUDOU
+- O Jarvis agora responde qualquer coisa E age no seu PC. Exemplos:
+    "como esta meu pc?"                 -> CPU, memoria, disco e o que esta pesando
+    "procura os pdfs da pasta downloads" -> lista os arquivos
+    "abre o spotify" / "abre a pasta documentos"
+    "quais containers do docker estao rodando?" / "reinicia o n8n"
+    "lista meus repositorios no github" / "mostra as issues abertas do repo X"
+    "qual a cotacao do dolar hoje?"     -> pesquisa na internet
+    "cria um projeto de site com ..."   -> manda pro Claude Code e abre o escritorio virtual
+- Acoes perigosas SEMPRE pedem confirmacao: apagar, mover, sobrescrever, instalar,
+  encerrar programa, desligar/reiniciar, parar container, push/merge no GitHub.
+  Responda "sim" ou "nao" (voz ou texto) ou use os botoes CONFIRMAR / CANCELAR.
+  Se ninguem responder em 90 s, a acao e cancelada.
+- Nunca: ler .env, senhas, chaves ou tokens; desligar antivirus/firewall; formatar disco;
+  mexer no WhatsApp ou no container evolution.
+
+NOVA TELA (central de comando)
+- Esquerda: holograma, voz, microfone com medidor, SERVICOS ao vivo (verde = no ar,
+  vermelho = fora; clique para abrir).
+- Direita: acoes rapidas (Conversar, Pedir algo, Claude Code, Escritorio, Meu PC,
+  Docker, GitHub, Memoria), barra de confirmacao, conversa e ATIVIDADE DO AGENTE
+  (tudo o que ele fez no PC, com OK / erro / bloqueado).
+- Na caixa de texto, a seta para cima repete pedidos anteriores.
+
+INTELIGENCIA
+- Dia a dia: Gemini rapido (gemini-3.5-flash-lite).
+- Pedidos dificeis (planejar, analisar, codigo, explicar a fundo): tenta os modelos fortes
+  do Gemini e cai no rapido se nao houver cota. A chave atual e do plano GRATUITO da API:
+  os modelos fortes estao sem cota. Ligar faturamento no Google AI Studio libera, mas
+  gera custo - decisao sua.
+- Sem cota ou sem internet: o agente continua com o Ollama local (llama3.2:3b), de graca.
+- Em espera (sem conversa), o barulho do ambiente nao vai mais para o Gemini nem faz o
+  Jarvis pedir "repete?" em voz alta.
+
+ESCRITORIO VIRTUAL
+- Todo trabalho mandado ao Claude Code aparece no Pixel Agents (localhost:3100), e o
+  escritorio abre sozinho (no maximo uma vez a cada 20 min).
+  Para desligar: configuracoes.json -> agente -> abrir_escritorio_ao_delegar: false.
+
+FALTA VOCE FAZER (uma vez)
+1. GitHub: no seu terminal, rode   gh auth login   (o Jarvis nunca mexe em credenciais).
+2. Reinicie a bridge do Claude Code (feche a janela dela e rode
+   Central-Ken\automacao-claude\iniciar-bridge.bat) para valer a correcao de acentos e a
+   leitura da memoria compartilhada pelo Claude Code.

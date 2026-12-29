@@ -1,0 +1,12 @@
+BIBLIOTECA DE CONHECIMENTO DO J.A.R.V.I.S.
+==========================================
+
+Coloque aqui qualquer livro ou documento em .pdf, .epub, .txt ou .md.
+Dica de nome opcional: categoria__titulo-do-livro__autor.pdf (ex.: estrategia__arte-da-guerra__sun-tzu.pdf).
+
+Depois, basta dizer ao Jarvis:
+  - "Jarvis, lê os livros da biblioteca"
+  - "Jarvis, quais livros você já leu?"
+  - "Jarvis, o que você aprendeu sobre história da Grécia?"
+
+Todo livro lido fica indexado localmente em SQLite FTS5 e aquece automaticamente qualquer diálogo do Jarvis.
