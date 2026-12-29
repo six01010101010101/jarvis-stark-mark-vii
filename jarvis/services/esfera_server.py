@@ -46,6 +46,8 @@ class EsferaServidor:
         self.acoes = acoes
         self.porta = int(porta)
         self.token = secrets.token_urlsafe(24)
+        from jarvis.security.api_shield import APIShield
+        self._shield = APIShield(max_requests=180, window_seconds=60.0, max_payload_bytes=MAX_AUDIO)
         self._srv: _Servidor | None = None
         self._telas = 0
         self._trava = threading.Lock()
@@ -90,6 +92,8 @@ class EsferaServidor:
                 self.send_header("X-Content-Type-Options", "nosniff")
                 self.send_header("X-Frame-Options", "DENY")
                 self.send_header("Referrer-Policy", "no-referrer")
+                self.send_header("Cross-Origin-Resource-Policy", "same-origin")
+                self.send_header("Cross-Origin-Opener-Policy", "same-origin")
                 self.send_header("Content-Security-Policy",
                                  "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; "
                                  "img-src 'self' data:; media-src 'self' blob:; connect-src 'self'; frame-ancestors 'none'")
@@ -106,6 +110,9 @@ class EsferaServidor:
                 return (self.headers.get("Host") or "") in (f"127.0.0.1:{dono.porta}", f"localhost:{dono.porta}")
 
             def _origem_ok(self) -> bool:
+                sec_site = (self.headers.get("Sec-Fetch-Site") or "").strip().lower()
+                if sec_site == "cross-site":
+                    return False
                 origem = self.headers.get("Origin")
                 return origem is None or origem in (f"http://127.0.0.1:{dono.porta}", f"http://localhost:{dono.porta}")
 
@@ -114,8 +121,8 @@ class EsferaServidor:
 
             # ------------------------------------------------------- GET
             def do_GET(self) -> None:
-                if not self._host_ok():
-                    return self._json(403, {"erro": "host"})
+                if not (self._host_ok() and self._origem_ok()):
+                    return self._json(403, {"erro": "origem"})
                 url = urlparse(self.path)
                 if url.path in ("/", "/index.html"):
                     html = (WEB / "index.html").read_text(encoding="utf-8").replace("__TOKEN__", dono.token)
@@ -182,6 +189,8 @@ class EsferaServidor:
                         pass
 
             def do_POST(self) -> None:
+                if dono._shield.is_rate_limited(self.client_address[0]):
+                    return self._json(429, {"erro": "limite de requisições excedido"})
                 if not (self._host_ok() and self._origem_ok()):
                     return self._json(403, {"erro": "origem"})
                 if not self._token_ok(self.headers.get("X-Jarvis-Token")):

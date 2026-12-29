@@ -61,7 +61,8 @@ _BLOCKED_CMD_RE = re.compile(
     r"\bclaude\s+auth\b|Get-StoredCredential|ConvertFrom-SecureString|"
     r"(?:Set|Add|Remove)-MpPreference|Disable-?Realtime|-RemoveDefinitions\b|"
     r"\bwevtutil\s+(?:cl|clear-log)\b|\bClear-EventLog\b|(?:Stop-Service|sc(?:\.exe)?\s+(?:stop|config|delete)|net\s+stop)\s+\S*(?:WinDefend|wscsvc|mpssvc)|"
-    r"trava_cerebro|command_policy|\bJARVIS_ESTADO\b|[\\/]\.estado\b|"
+    r"trava_cerebro|command_policy|prompt_shield|audit_chain|security_guard|api_shield|\bJARVIS_ESTADO\b|[\\/]\.estado\b|"
+    r"\bmimikatz\b|\bprocdump\b|\bntdsutil\b|\blsass\b|\bcertutil\b.*(?:-urlcache|-decode|-encode)|\bbitsadmin\b.*/transfer|"
     r"netsh\s+(?:adv)?firewall\s+.*(?:off|disable)|Set-NetFirewallProfile.*-Enabled\s+False|"
     r"\bEnableLUA\b|\bConsentPromptBehavior\b|\bFormat-Volume\b|\bformat\s+[a-z]:|\bdiskpart\b|"
     r"\bClear-Disk\b|\bInitialize-Disk\b|\bbcdedit\b|\bvssadmin\s+delete\b|\bwbadmin\s+delete\b|\bcipher\s+/w\b|"
@@ -87,7 +88,7 @@ _HIGH_RISK_PATTERNS: tuple[tuple[re.Pattern[str], str], ...] = (
                 r"\b(?:Invoke-WebRequest|Invoke-RestMethod|iwr|irm)\b.*-(?:Method\s+(?:Post|Put|Patch|Delete)|Body|InFile|OutFile)|\bStart-BitsTransfer\b", re.I), "enviar ou baixar dados pela rede"),
     (re.compile(r"\bgh\s+(?:pr\s+(?:merge|close)|repo\s+(?:delete|create|archive|rename|edit)|release\s+(?:create|delete)|issue\s+(?:close|delete))\b|\bvercel\b|\bsupabase\b.*\b(?:delete|reset|push)\b", re.I), "alterar recursos na nuvem ou GitHub"),
     (re.compile(r"(?:^|[\s\"'=(])\\\\(?![.?]\\|wsl)[\w.-]+(?:@\w+)?\\", re.I), "acessar outro computador pela rede"),
-    (re.compile(r"\b(?:mshta|regsvr32|rundll32|wscript|cscript|installutil|msbuild)\b", re.I), "rodar código por um programa do Windows"),
+    (re.compile(r"\b(?:mshta|regsvr32|rundll32|wscript|cscript|installutil|msbuild)\b|powershell.*-(?:w|windowstyle)\s+hidden", re.I), "rodar código oculto ou por binário do Windows"),
     (re.compile(r"Start Menu[\\/]Programs[\\/]Startup|shell:(?:common )?startup|CurrentVersion[\\/]Run", re.I), "mexer no que abre junto com o Windows"),
     (re.compile(r"\b(?:New|Set|Remove|Enable|Disable)-NetFirewall\w*", re.I), "alterar o firewall"),
     (re.compile(r"\bGet-Clipboard\b", re.I), "ler o que você copiou (pode ter senha)"),

@@ -374,10 +374,20 @@ class PCToolbox:
             if name == "abrir" and re.match(r"^(https?://|www\.)", alvo, re.I) and (len(alvo) > 200 or "@" in alvo.split("?")[0]):
                 return ToolResult.confirm("O endereço é comprido e pode levar dados para fora. Abro mesmo? Confirma?")
         try:
-            return handler(dict(args or {}), confirmed)
+            res = handler(dict(args or {}), confirmed)
         except Exception as exc:  # a IA recebe o erro e explica ao Ken
             logger.warning("Ferramenta %s falhou: %s", name, exc)
             return ToolResult(f"Falhou: {redact(str(exc))[:300]}", ok=False)
+        if res.blocked or res.needs_confirmation:
+            try:
+                from jarvis.security.audit_chain import log_security_event
+                log_security_event(name, "blocked" if res.blocked else "confirm", risk="alto" if res.blocked else "medio", detail=self.describe(name, args or {}))
+            except Exception:
+                pass
+        if res.ok and name in self.TRAZ_CONTEUDO_DE_FORA and res.text:
+            from jarvis.security.prompt_shield import wrap_untrusted_data
+            res = ToolResult(wrap_untrusted_data(name, res.text), ok=res.ok, background=res.background)
+        return res
 
     # -------------------------------------------------------- ferramentas --
     def _t_cotacoes(self, a: dict, _c: bool) -> ToolResult:
