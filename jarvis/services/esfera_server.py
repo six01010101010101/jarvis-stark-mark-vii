@@ -19,16 +19,17 @@ import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Any, Callable
-from urllib.parse import parse_qs, urlparse
+from urllib.parse import parse_qs, unquote, urlparse
 
+from jarvis.security.route_shield import HARDENED_EXTRA_HEADERS, inspect_request_path
 from jarvis.services import esfera_bus
 
 logger = logging.getLogger(__name__)
 WEB = Path(__file__).resolve().parent.parent / "web_esfera"
 TIPOS = {".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8",
          ".css": "text/css; charset=utf-8", ".svg": "image/svg+xml"}
-ESTATICOS = {"/app.js", "/style.css", "/esfera.js", "/viagens.js", "/dev_panel.js", "/icone.svg"}
-MAX_JSON, MAX_AUDIO, MAX_TELAS = 64 * 1024, 8 * 1024 * 1024, 8
+ESTATICOS = {"/app.js", "/style.css", "/esfera.js", "/viagens.js", "/dev_panel.js", "/avatar_panel.js", "/icone.svg"}
+MAX_JSON, MAX_AUDIO, MAX_MEDIA, MAX_TELAS = 64 * 1024, 8 * 1024 * 1024, 12 * 1024 * 1024, 8
 
 
 class _Servidor(ThreadingHTTPServer):
@@ -94,6 +95,8 @@ class EsferaServidor:
                 self.send_header("Referrer-Policy", "no-referrer")
                 self.send_header("Cross-Origin-Resource-Policy", "same-origin")
                 self.send_header("Cross-Origin-Opener-Policy", "same-origin")
+                for hk, hv in HARDENED_EXTRA_HEADERS.items():
+                    self.send_header(hk, hv)
                 self.send_header("Content-Security-Policy",
                                  "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; "
                                  "img-src 'self' data:; media-src 'self' blob:; connect-src 'self'; frame-ancestors 'none'")
@@ -123,7 +126,12 @@ class EsferaServidor:
             def do_GET(self) -> None:
                 if not (self._host_ok() and self._origem_ok()):
                     return self._json(403, {"erro": "origem"})
+                blocked_path, _ = inspect_request_path(self.path, client=self.client_address[0])
+                if blocked_path:
+                    return self._json(404, {"erro": "não encontrado"})
                 url = urlparse(self.path)
+                if url.path != "/eventos" and dono._shield.is_rate_limited(self.client_address[0]):
+                    return self._json(429, {"erro": "limite de requisições excedido"})
                 if url.path in ("/", "/index.html"):
                     html = (WEB / "index.html").read_text(encoding="utf-8").replace("__TOKEN__", dono.token)
                     corpo = html.encode("utf-8")
@@ -145,9 +153,10 @@ class EsferaServidor:
                     return self._json(401, {"erro": "token"})
                 if url.path == "/eventos":
                     return self._eventos()
-                if url.path in ("/config", "/status", "/viagens", "/dev"):
+                if url.path in ("/config", "/status", "/viagens", "/dev", "/os-pilares"):
                     try:
-                        return self._json(200, dono.acoes[url.path.lstrip("/")]())
+                        chave = "os_pilares" if url.path == "/os-pilares" else url.path.lstrip("/")
+                        return self._json(200, dono.acoes[chave]())
                     except Exception as exc:
                         logger.warning("Esfera %s falhou: %s", url.path, exc)
                         return self._json(500, {"erro": "falhou"})
@@ -193,6 +202,9 @@ class EsferaServidor:
                     return self._json(429, {"erro": "limite de requisições excedido"})
                 if not (self._host_ok() and self._origem_ok()):
                     return self._json(403, {"erro": "origem"})
+                blocked_path, _ = inspect_request_path(self.path, client=self.client_address[0])
+                if blocked_path:
+                    return self._json(404, {"erro": "não encontrado"})
                 if not self._token_ok(self.headers.get("X-Jarvis-Token")):
                     return self._json(401, {"erro": "token"})
                 try:
@@ -209,6 +221,20 @@ class EsferaServidor:
                         return self._json(413 if tamanho > MAX_AUDIO else 400, {"erro": "áudio inválido"})
                     audio = self.rfile.read(tamanho)
                     return self._json(200, dono.acoes["voz"](audio, tipo))
+                if rota == "/midia":
+                    if not (tipo.startswith("image/") or tipo.startswith("video/")) or not 0 < tamanho <= MAX_MEDIA:
+                        self._descartar_corpo(tamanho)
+                        return self._json(413 if tamanho > MAX_MEDIA else 400, {"erro": "mídia inválida"})
+                    blob = self.rfile.read(tamanho)
+                    nome = unquote(self.headers.get("X-Media-Name") or "midia")[:120]
+                    licao = unquote(self.headers.get("X-Media-Lesson") or "")[:600]
+                    try:
+                        return self._json(200, dono.acoes["os_midia"](blob, nome, licao))
+                    except ValueError as exc:
+                        return self._json(400, {"ok": False, "erro": str(exc)[:200]})
+                    except Exception as exc:
+                        logger.warning("Esfera /midia falhou: %s", exc)
+                        return self._json(500, {"erro": "falhou"})
                 if tipo != "application/json" or tamanho > MAX_JSON:
                     self._descartar_corpo(tamanho)
                     return self._json(415, {"erro": "use JSON"})
@@ -220,11 +246,13 @@ class EsferaServidor:
                     return self._json(400, {"erro": "JSON inválido"})
                 rotas = {"/texto": "texto", "/parar": "parar", "/nova": "nova", "/config": "salvar_config",
                          "/acao": "acao", "/ouvir-voz": "ouvir_voz", "/gravando": "gravando",
-                         "/viagens": "viagens_acao", "/dev": "dev_acao"}
+                         "/viagens": "viagens_acao", "/dev": "dev_acao", "/os-pilares": "os_pilares_acao"}
                 if rota not in rotas:
                     return self._json(404, {"erro": "não encontrado"})
                 try:
                     return self._json(200, dono.acoes[rotas[rota]](corpo) or {"ok": True})
+                except ValueError as exc:
+                    return self._json(400, {"ok": False, "erro": str(exc)[:200]})
                 except Exception as exc:  # a tela recebe o erro; o Jarvis continua de pé
                     logger.warning("Esfera %s falhou: %s", rota, exc)
                     return self._json(500, {"erro": "falhou"})

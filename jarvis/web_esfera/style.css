@@ -291,3 +291,43 @@ body[data-estado="gravando"] .dock, .dock:focus-within { opacity: 1 !important; 
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }
 }
+
+/* ---------- UX/UI artesanal do Jarvis OS (4 Pilares + Avatar) — superfície tátil grafite ---------- */
+.os-wrap { display: flex; flex-direction: column; gap: 14px; margin-top: 10px; }
+.os-hero { display: flex; align-items: center; gap: 12px; padding: 14px; border-radius: var(--r);
+  background: linear-gradient(155deg, #1b1d23 0%, #101216 100%); border: 1px solid rgba(255, 255, 255, .08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08), 0 14px 28px -18px rgba(0, 0, 0, .95); }
+.os-avatar-sigil { width: 42px; height: 42px; border-radius: 13px; flex: none;
+  background: radial-gradient(circle at 32% 28%, #ff6b7a, var(--destaque) 55%, #48060e 100%);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, .38), 0 8px 18px -6px var(--destaque-brilho); }
+.os-hero-meta { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.os-hero-nome { font: 600 14px var(--geo); letter-spacing: .04em; color: var(--tinta); }
+.os-hero-sub { color: var(--tinta-2); font-size: 11.5px; }
+.os-hero-topic { color: var(--apagado); font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.os-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+.os-card { padding: 11px 13px; border-radius: 14px; background: #14161b; border: 1px solid rgba(255, 255, 255, .065);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05); transition: transform .18s var(--mola), border-color .2s; }
+.os-card:hover { transform: translateY(-1px); border-color: var(--destaque-suave); }
+.os-card small { display: block; font: 600 10.5px var(--geo); letter-spacing: .05em; color: var(--tinta-2); }
+.os-card strong { display: block; margin: 3px 0 1px; font: 500 21px var(--geo); font-variant-numeric: tabular-nums; color: #fff; }
+.os-card span { font-size: 11px; color: var(--apagado); }
+.os-sec { display: flex; flex-direction: column; gap: 8px; padding: 13px; border-radius: 16px;
+  background: rgba(18, 20, 25, .86); border: 1px solid rgba(255, 255, 255, .06); }
+.os-sec h3 { margin: 0 0 2px; font: 600 11.5px var(--geo); letter-spacing: .06em; text-transform: uppercase; color: var(--tinta-2); }
+.os-drop { display: flex; align-items: center; justify-content: center; text-align: center; padding: 14px 12px;
+  border-radius: 12px; border: 1px dashed rgba(255, 255, 255, .18); background: #0f1115; color: var(--tinta-2);
+  font-size: 12px; cursor: pointer; transition: border-color .2s, background .2s; }
+.os-drop:hover, .os-drop.ativo { border-color: var(--destaque); background: color-mix(in srgb, var(--destaque) 10%, #0f1115); color: #fff; }
+.os-row { display: flex; gap: 7px; align-items: center; }
+.os-out { display: flex; flex-direction: column; gap: 5px; font-size: 12.5px; color: var(--tinta-2); }
+.os-out p { margin: 0; line-height: 1.45; }
+.os-pill { display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 999px; font: 600 10px var(--geo);
+  letter-spacing: .05em; text-transform: uppercase; width: fit-content; background: rgba(255, 255, 255, .08); color: var(--tinta-2); }
+.os-pill.ok, .os-pill.certo { background: rgba(63, 191, 127, .16); color: #6ee7a8; border: 1px solid rgba(63, 191, 127, .35); }
+.os-pill.atencao { background: rgba(245, 185, 66, .16); color: #ffd166; border: 1px solid rgba(245, 185, 66, .35); }
+.os-pill.errado { background: rgba(255, 84, 104, .18); color: #ff7b8a; border: 1px solid rgba(255, 84, 104, .38); }
+.os-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 7px; }
+.os-perm-item { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 9px 11px;
+  border-radius: 12px; background: #101217; border: 1px solid rgba(255, 255, 255, .055); }
+.os-perm-item b { display: block; font: 500 12px var(--texto); color: var(--tinta); }
+.os-perm-ctrls { display: flex; align-items: center; gap: 5px; flex: none; }

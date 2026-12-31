@@ -388,6 +388,7 @@ class EsferaPonte:
     # ------------------------------------------------------------------- ações
     def _acoes(self) -> dict[str, Any]:
         from jarvis.coding.esfera_dev_api import get_dev_dashboard, handle_dev_action
+        from jarvis.os_pillars import get_os_dashboard, handle_os_action, handle_os_media
         from jarvis.travel.esfera_api import get_travel_dashboard, handle_travel_action
 
         return {
@@ -396,6 +397,7 @@ class EsferaPonte:
             "status": self._status, "acao": self._acao, "ouvir_voz": self._ouvir_voz,
             "viagens": get_travel_dashboard, "viagens_acao": handle_travel_action,
             "dev": get_dev_dashboard, "dev_acao": handle_dev_action,
+            "os_pilares": get_os_dashboard, "os_pilares_acao": handle_os_action, "os_midia": handle_os_media,
             "saude": lambda: {"ok": True, "telas": esfera_bus.ouvintes()},
         }
 

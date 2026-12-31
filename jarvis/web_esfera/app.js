@@ -311,6 +311,7 @@
   const alternarDetalhes = () => { $('detalhes').hidden = !$('detalhes').hidden; };
   $('btn-digitar').addEventListener('click', abrirDigitar);
   $('btn-nova').addEventListener('click', novaConversa);
+  if ($('btn-os')) $('btn-os').addEventListener('click', () => { abaAtual = 'os'; abrirAjustes(); });
   $('btn-detalhes').addEventListener('click', alternarDetalhes);
 
   // ------------------------------------------------------------------- teclado
@@ -323,6 +324,7 @@
     if (k === 't') { e.preventDefault(); abrirDigitar(); }
     else if (k === 'n') novaConversa();
     else if (k === 'h') alternarDetalhes();
+    else if (k === 'o') { abaAtual = 'os'; abrirAjustes(); }
     else if (k === 'g') abrirAjustes();
     else if (k === 'f') { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen().catch(() => {}); }
     else if (k === 'escape') post('/parar');
@@ -332,7 +334,7 @@
 
   // ======================================================= engrenagem (gaveta)
   let config = null, abaAtual = 'geral', tStatus;
-  const ABAS = [['geral', 'Visão geral'], ['viagens', 'Viagens'], ['dev', 'Dev & QA']];
+  const ABAS = [['geral', 'Visão geral'], ['os', 'Avatar & OS'], ['viagens', 'Viagens'], ['dev', 'Dev & QA']];
   async function abrirAjustes() {
     $('ajustes').hidden = false;
     requestAnimationFrame(() => $('ajustes').classList.add('aberta'));
@@ -370,6 +372,7 @@
     const corpo = $('ajustes-corpo');
     corpo.replaceChildren();
     if (id === 'geral') { montarGeral(corpo); tStatus = setInterval(() => montarGeral(corpo), 5000); return; }
+    if (id === 'os' && window.AvatarOSUI) { window.AvatarOSUI.montar(corpo, { get, post, aviso, el, token }); return; }
     if (id === 'viagens' && window.ViagensUI) { window.ViagensUI.montar(corpo, { get, post, aviso, el, urlSegura }); return; }
     if (id === 'dev' && window.DevPanelUI) { window.DevPanelUI.montar(corpo, { get, post, aviso, el }); return; }
     if (id === 'sistema') { montarSistema(corpo); return; }

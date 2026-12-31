@@ -18,6 +18,7 @@ import threading
 from typing import TYPE_CHECKING
 
 from jarvis.security.api_shield import APIShield
+from jarvis.security.route_shield import HARDENED_EXTRA_HEADERS, inspect_request_path
 from jarvis.security.security_guard import SecurityGuard
 
 if TYPE_CHECKING:
@@ -58,10 +59,17 @@ class JarvisLiveAPIServer:
             timeout = 60
 
             def _recusado(self) -> bool:
-                """Barra outro site (Origin), nome falso para o 127.0.0.1 (Host) e quem não tem o token."""
+                """Barra outro site (Origin/Sec-Fetch-Site), Host falso, sondagem e token inválido."""
+                if (self.headers.get("Sec-Fetch-Site") or "").strip().lower() == "cross-site":
+                    self._send_json({"error": "Origem não permitida"}, 403)
+                    return True
                 origem = self.headers.get("Origin")
                 if self.headers.get("Host") not in hosts or (origem is not None and origem.removeprefix("http://") not in hosts):
                     self._send_json({"error": "Origem não permitida"}, 403)
+                    return True
+                blocked_path, _ = inspect_request_path(self.path, client=self.client_address[0])
+                if blocked_path:
+                    self._send_json({"error": "Não encontrado"}, 404)
                     return True
                 enviado = (self.headers.get("X-Jarvis-Token") or "").encode("utf-8", "replace")
                 if self.path.startswith("/api/") and not secrets.compare_digest(enviado, token.encode()):
@@ -72,6 +80,10 @@ class JarvisLiveAPIServer:
             def _apply_security_headers(self) -> None:
                 for header, value in shield_ref.get_security_headers().items():
                     self.send_header(header, value)
+                self.send_header("Cross-Origin-Resource-Policy", "same-origin")
+                self.send_header("Cross-Origin-Opener-Policy", "same-origin")
+                for hk, hv in HARDENED_EXTRA_HEADERS.items():
+                    self.send_header(hk, hv)
 
             def _send_json(self, data: dict[str, object], status: int = 200) -> None:
                 body = json.dumps(data, ensure_ascii=False).encode("utf-8")
