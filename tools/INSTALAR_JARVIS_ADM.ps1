@@ -1,6 +1,6 @@
 ﻿# ==============================================================================
 # J.A.R.V.I.S. — Instalador Oficial Standalone (Ollama + Gemini + Claude Code)
-# Créditos: Ken Kobayashi (https://github.com/six01010101010101)
+# Créditos: Seu Nome (https://github.com/six01010101010101)
 # ==============================================================================
 #Requires -Version 5.1
 param(
@@ -14,7 +14,7 @@ Set-Location $Root
 
 Write-Host "==========================================================" -ForegroundColor Cyan
 Write-Host "  J.A.R.V.I.S. Standalone — Instalador ADM Completo" -ForegroundColor Cyan
-Write-Host "  Autor: Ken Kobayashi (github.com/six01010101010101)" -ForegroundColor DarkGray
+Write-Host "  Autor: Seu Nome (github.com/six01010101010101)" -ForegroundColor DarkGray
 Write-Host "==========================================================" -ForegroundColor Cyan
 
 # 1. Python + Ambiente Virtual (.venv)
@@ -86,4 +86,4 @@ Write-Host "`n[5/5] Tudo pronto!" -ForegroundColor Green
 Write-Host " - Para abrir o J.A.R.V.I.S.: clique em INICIAR_JARVIS.bat" -ForegroundColor White
 Write-Host " - Para integrar o SEU Escritório Virtual (opcional): renomeie config.escritorio.example.json para config.escritorio.json e coloque ativo=true." -ForegroundColor White
 Write-Host " - Para ativar o login do Claude Code com sua conta: rode 'claude login' no terminal." -ForegroundColor White
-Write-Host " - Créditos originais: Ken Kobayashi — https://github.com/six01010101010101" -ForegroundColor Cyan
+Write-Host " - Créditos originais: Seu Nome — https://github.com/six01010101010101" -ForegroundColor Cyan

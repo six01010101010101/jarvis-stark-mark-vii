@@ -32,7 +32,7 @@ _EMAIL_RE = re.compile(r"[A-Za-z0-9._%+-]+@(?:gmail|googlemail|hotmail|outlook|l
 
 _STANDALONE_README = """# J.A.R.V.I.S. — Assistente de Voz Local & Agente de IA (Edição Standalone)
 
-> **Criado por Ken Kobayashi** · GitHub: [https://github.com/six01010101010101](https://github.com/six01010101010101)
+> **Criado por Seu Nome** · GitHub: [https://github.com/six01010101010101](https://github.com/six01010101010101)
 
 Assistente de voz em **Português do Brasil** com arquitetura modular, voz neural humanizada, controle seguro da máquina Windows (Allowlist + confirmação proporcional), biblioteca de conhecimento SQLite FTS5, planejamento de viagens, orquestrador de agentes de código e **conector plug-and-play opcional para o seu próprio Escritório Virtual**.
 
@@ -60,13 +60,13 @@ Assistente de voz em **Português do Brasil** com arquitetura modular, voz neura
 2. Troque `"ativo": false` para `"ativo": true` e informe as URLs locais dos seus serviços (Agência, n8n, Hub de IA, Pixel Agents, AdsPower/Dolphin Anty).
 
 ## Créditos & Licença
-- Autor e Idealizador: **Ken Kobayashi** — [https://github.com/six01010101010101](https://github.com/six01010101010101)
+- Autor e Idealizador: **Seu Nome** — [https://github.com/six01010101010101](https://github.com/six01010101010101)
 - Consulte `CREDITOS.md` para detalhes completos.
 """
 
 _CREDITOS_MD = """# Créditos — J.A.R.V.I.S.
 
-- **Criador & Desenvolvedor Principal**: **Ken Kobayashi**
+- **Criador & Desenvolvedor Principal**: **Seu Nome**
 - **GitHub Oficial**: [https://github.com/six01010101010101](https://github.com/six01010101010101)
 - **Repositório Principal**: [https://github.com/six01010101010101/jarvis-stark-mark-vii](https://github.com/six01010101010101/jarvis-stark-mark-vii)
 

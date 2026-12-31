@@ -632,7 +632,7 @@ class PCAgent:
                 "content": json.dumps({"ok": result.ok, "resultado": redact(result.text)[:4000]}, ensure_ascii=False)}
 
     def _local_system_prompt(self, directive: str = "") -> str:
-        persona = (self._system_prompt() or "")[:2800]
+        persona = (self._system_prompt() or "")[:3800]
         extra = f"\n{directive[:1400]}" if directive else ""
         return f"{persona}\n{AGENT_INSTRUCTIONS}{extra}"
 

@@ -310,14 +310,16 @@ def prebusca(texto: str, prazo: float = 4.0) -> str:
     calculo = try_exact_calculation(texto)
     if calculo:
         linhas.append(f"calculo: {calculo}")
-    try:
-        from jarvis.library.library_service import LibraryService
-        lib_ctx = LibraryService(use_ollama_study=False).build_dialogue_context(texto, max_hits=2)
-        if lib_ctx:
-            linhas.append(lib_ctx)
-    except Exception:
-        pass
     palavras = set(_normalizar(texto))
+    _papo_casual = frozenset({"piada", "piadas", "oi", "ola", "tudo", "bem", "obrigado", "valeu", "tchau"})
+    if not (palavras & _papo_casual and len(palavras) <= 5):
+        try:
+            from jarvis.library.library_service import LibraryService
+            lib_ctx = LibraryService(use_ollama_study=False).build_dialogue_context(texto, max_hits=2)
+            if lib_ctx:
+                linhas.append(lib_ctx)
+        except Exception:
+            pass
     alvos = [(nome, funcao) for nome, chaves, funcao in _gatilhos() if palavras & chaves]
     if alvos:
         grupo = ThreadPoolExecutor(max_workers=len(alvos), thread_name_prefix="jarvis-prebusca")

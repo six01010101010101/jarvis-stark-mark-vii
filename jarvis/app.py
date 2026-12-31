@@ -778,7 +778,7 @@ class JarvisApplication:
         self._falar_frase(persona.frase_de_espera())
 
     def _pode_pedir_repeticao(self) -> bool:
-        if getattr(self._assistant, "is_sleeping", False):
+        if getattr(getattr(self, "_assistant", None), "is_sleeping", False):
             return False
         session = self._session
         try:
